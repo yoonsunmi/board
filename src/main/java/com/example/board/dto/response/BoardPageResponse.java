@@ -11,6 +11,7 @@ public class BoardPageResponse {
 
     private final List<BoardResponse> content;
     private final int page;
+    private final int size;
     private final int totalPages;
     private final boolean firstPage;
     private final boolean lastPage;

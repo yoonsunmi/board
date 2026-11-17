@@ -72,8 +72,9 @@ public class BoardController {
      * 게시글 수정 화면
      */
     @GetMapping("/board/{id}/edit")
-    public String editForm(@PathVariable Long id, Model model) {
+    public String editForm(@PathVariable Long id, Model model, @RequestParam(defaultValue = "0") int page) {
         model.addAttribute("board", boardService.getDetail(id));
+        model.addAttribute("page", page);
 
         return "edit";
     }

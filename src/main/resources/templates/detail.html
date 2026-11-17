@@ -30,7 +30,7 @@
 
         <div class="detail-actions">
             <a class="btn" th:href="@{/board/list(page=${page})}" href="index.html">목록</a>
-            <a class="btn" th:href="@{/board/{id}/edit(id=${board.id})}">수정</a>
+            <a class="btn" th:href="@{/board/{id}/edit(id=${board.id}, page=${page})}">수정</a>
             <button type="button" class="btn btn-danger" data-action="delete"
                     th:data-url="@{/board/{id}(id=${board.id})}"
                     th:data-redirect-url="@{/board/list}">삭제</button>

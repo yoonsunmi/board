@@ -41,6 +41,7 @@ public class BoardService {
         return BoardPageResponse.builder()
                 .content(result)
                 .page(page)
+                .size(size)
                 .totalPages(totalPages)
                 .firstPage(page == 0)
                 .lastPage(page >= totalPages - 1)
