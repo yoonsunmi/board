@@ -36,7 +36,9 @@ public class BoardService {
             page = Math.max(totalPages - 1, 0);
         }
 
-        List<BoardListResponse> result = boardQueryRepository.findAll(page, size, keyword, searchType);
+        List<BoardListResponse> result = boardQueryRepository.findAll(page, size, keyword, searchType).stream()
+                .map(BoardListResponse::from)
+                .toList();
 
         return BoardPageResponse.builder()
                 .content(result)

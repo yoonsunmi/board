@@ -140,6 +140,8 @@ src/main
 │   ├── controller
 │   │   └── BoardController.java
 │   ├── dto
+│   │   ├── query
+│   │   │   └── BoardListDto.java         # 목록 조회 결과
 │   │   ├── request
 │   │   │   ├── BoardPageRequest.java     # 페이지, 검색 조건
 │   │   │   └── BoardRequest.java         # 등록, 수정

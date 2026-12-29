@@ -1,6 +1,6 @@
 package com.example.board.repository;
 
-import com.example.board.dto.response.BoardListResponse;
+import com.example.board.dto.query.BoardListDto;
 import com.example.board.entity.Board;
 import com.example.board.enums.SearchType;
 import com.querydsl.core.types.Projections;
@@ -20,9 +20,9 @@ public class BoardQueryRepository {
 
     private final JPAQueryFactory jpaQueryFactory;
 
-    public List<BoardListResponse> findAll(int page, int size, String keyword, SearchType searchType) {
+    public List<BoardListDto> findAll(int page, int size, String keyword, SearchType searchType) {
         return jpaQueryFactory
-                .select(Projections.constructor(BoardListResponse.class, board.id, board.title, board.writer))
+                .select(Projections.constructor(BoardListDto.class, board.id, board.title, board.writer))
                 .from(board)
                 .where(searchCondition(keyword, searchType))
                 .orderBy(board.id.desc())
