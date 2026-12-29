@@ -29,11 +29,11 @@
         <div class="detail-content" th:text="${board.content}">게시글 내용입니다.</div>
 
         <div class="detail-actions">
-            <a class="btn" th:href="@{/board/list(page=${boardPageRequest.page}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}" href="index.html">목록</a>
-            <a class="btn" th:href="@{/board/{id}/edit(id=${board.id}, page=${boardPageRequest.page}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}">수정</a>
+            <a class="btn" th:href="@{/board/list(page=${boardPageRequest.page}, size=${boardPageRequest.size}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}" href="index.html">목록</a>
+            <a class="btn" th:href="@{/board/{id}/edit(id=${board.id}, page=${boardPageRequest.page}, size=${boardPageRequest.size}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}">수정</a>
             <button type="button" class="btn btn-danger" data-action="delete"
                     th:data-url="@{/board/{id}(id=${board.id})}"
-                    th:data-redirect-url="@{/board/list(page=${boardPageRequest.page}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}">삭제</button>
+                    th:data-redirect-url="@{/board/list(page=${boardPageRequest.page}, size=${boardPageRequest.size}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}">삭제</button>
         </div>
 
     </section>

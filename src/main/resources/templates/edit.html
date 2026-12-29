@@ -13,7 +13,7 @@
         </div>
 
         <form class="board-form" id="board-form" th:data-url="@{/board/{id}(id=${board.id})}"
-              th:data-redirect-url="@{/board/{id}(id=${board.id}, page=${boardPageRequest.page}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}">
+              th:data-redirect-url="@{/board/{id}(id=${board.id}, page=${boardPageRequest.page}, size=${boardPageRequest.size}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}">
             <div class="form-row">
                 <label for="title">제목</label>
                 <input type="text" id="title" name="title" placeholder="제목을 입력하세요" th:value="${board.title}">
@@ -33,7 +33,7 @@
             </div>
 
             <div class="form-actions">
-                <a class="btn" th:href="@{/board/{id}(id=${board.id}, page=${boardPageRequest.page}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}" href="detail.html">취소</a>
+                <a class="btn" th:href="@{/board/{id}(id=${board.id}, page=${boardPageRequest.page}, size=${boardPageRequest.size}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}" href="detail.html">취소</a>
                 <button type="submit" class="btn btn-primary">수정</button>
             </div>
         </form>
