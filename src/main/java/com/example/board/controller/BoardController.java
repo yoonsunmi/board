@@ -23,10 +23,7 @@ public class BoardController {
      * 게시판 목록 조회
      */
     @GetMapping({"/", "/board/list"})
-    public String list(
-            @ModelAttribute BoardPageRequest boardPageRequest
-            , Model model
-    ) {
+    public String list(@ModelAttribute BoardPageRequest boardPageRequest, Model model) {
         BoardPageResponse boardList = boardService.getList(boardPageRequest.getPage(), boardPageRequest.getSize(), boardPageRequest.getKeyword(), boardPageRequest.getType());
 
         int startPage = (boardList.getPage() / PAGE_BUTTON_COUNT) * PAGE_BUTTON_COUNT;

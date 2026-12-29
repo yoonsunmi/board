@@ -14,24 +14,25 @@ import java.util.Optional;
 
 import static com.example.board.entity.QBoard.board;
 
-@Repository
 @RequiredArgsConstructor
+@Repository
 public class BoardQueryRepository {
+
     private final JPAQueryFactory jpaQueryFactory;
 
     public List<BoardListResponse> findAll(int page, int size, String keyword, SearchType searchType) {
         return jpaQueryFactory
                 .select(Projections.constructor(BoardListResponse.class, board.id, board.title, board.writer))
                 .from(board)
-                .where(searchResult(keyword, searchType))
+                .where(searchCondition(keyword, searchType))
                 .orderBy(board.id.desc())
                 .offset((long) page * size)
                 .limit(size)
                 .fetch();
     }
 
-    private BooleanExpression searchResult(String keyword, SearchType searchType) {
-        if(searchType == null || keyword == null || keyword.isBlank()) {
+    private BooleanExpression searchCondition(String keyword, SearchType searchType) {
+        if (searchType == null || keyword == null || keyword.isBlank()) {
             return null;
         }
 
@@ -48,7 +49,7 @@ public class BoardQueryRepository {
         Long count = jpaQueryFactory
                 .select(board.count())
                 .from(board)
-                .where(searchResult(keyword, searchType))
+                .where(searchCondition(keyword, searchType))
                 .fetchOne();
 
         return count == null ? 0 : count;

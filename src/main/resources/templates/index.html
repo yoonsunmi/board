@@ -48,7 +48,7 @@
                     </div>
                 </td>
             </tr>
-            <tr th:if="${boardList == null or boardList.content.isEmpty()}">
+            <tr th:if="${boardList.content.isEmpty()}">
                 <td colspan="4" class="empty">등록된 게시글이 없습니다.</td>
             </tr>
             </tbody>
@@ -58,7 +58,7 @@
             <a class="btn btn-primary" th:href="@{/board/write(page=${boardList.page}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}" href="write.html">글쓰기</a>
         </div>
 
-        <nav class="pagination" th:if="${boardList != null and boardList.totalPages > 0}">
+        <nav class="pagination" th:if="${boardList.totalPages > 0}">
             <a th:href="@{/board/list(page=${boardList.page - 1}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}"
                th:classappend="${boardList.firstPage} ? 'disabled'" href="#">&lsaquo;</a>
             <a th:each="i : ${#numbers.sequence(startPage, endPage)}"
