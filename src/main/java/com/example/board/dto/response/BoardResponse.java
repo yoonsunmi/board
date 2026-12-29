@@ -2,20 +2,18 @@ package com.example.board.dto.response;
 
 import com.example.board.entity.Board;
 import lombok.Builder;
-import lombok.Getter;
 
 import java.time.LocalDateTime;
 
-@Getter
 @Builder
-public class BoardResponse {
-
-    private final Long id;
-    private final String title;
-    private final String writer;
-    private final String content;
-    private final LocalDateTime createdAt;
-    private final LocalDateTime modifiedAt;
+public record BoardResponse (
+        Long id,
+        String title,
+        String writer,
+        String content,
+        LocalDateTime createdAt,
+        LocalDateTime modifiedAt
+) {
 
     // entity -> dto
     public static BoardResponse from(Board board) {

@@ -26,8 +26,8 @@ public class BoardController {
     public String list(@ModelAttribute BoardPageRequest boardPageRequest, Model model) {
         BoardPageResponse boardList = boardService.getList(boardPageRequest.getPage(), boardPageRequest.getSize(), boardPageRequest.getKeyword(), boardPageRequest.getType());
 
-        int startPage = (boardList.getPage() / PAGE_BUTTON_COUNT) * PAGE_BUTTON_COUNT;
-        int endPage = Math.min(startPage + (PAGE_BUTTON_COUNT - 1), boardList.getTotalPages() - 1);
+        int startPage = (boardList.page() / PAGE_BUTTON_COUNT) * PAGE_BUTTON_COUNT;
+        int endPage = Math.min(startPage + (PAGE_BUTTON_COUNT - 1), boardList.totalPages() - 1);
 
         model.addAttribute("boardList", boardList);
         model.addAttribute("startPage", startPage);
@@ -49,7 +49,7 @@ public class BoardController {
      */
     @PostMapping("/board")
     public ResponseEntity<Long> create(@RequestBody @Valid BoardRequest boardRequest) {
-        Long result = boardService.create(boardRequest.getTitle(), boardRequest.getWriter(), boardRequest.getContent());
+        Long result = boardService.create(boardRequest.title(), boardRequest.writer(), boardRequest.content());
 
         return ResponseEntity.ok(result);
     }
@@ -79,7 +79,7 @@ public class BoardController {
      */
     @PutMapping("/board/{id}")
     public ResponseEntity<Void> update(@PathVariable Long id, @RequestBody @Valid BoardRequest boardRequest) {
-        boardService.update(id, boardRequest.getTitle(), boardRequest.getWriter(), boardRequest.getContent());
+        boardService.update(id, boardRequest.title(), boardRequest.writer(), boardRequest.content());
 
         return ResponseEntity.ok().build();
     }
