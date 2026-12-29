@@ -44,7 +44,7 @@
                         <a class="btn btn-sm" th:href="@{/board/{id}/edit(id=${board.id}, page=${boardList.page}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}">수정</a>
                         <button type="button" class="btn btn-sm btn-danger" data-action="delete"
                                 th:data-url="@{/board/{id}(id=${board.id})}"
-                                th:data-redirect-url="@{/board/list(type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}">삭제</button>
+                                th:data-redirect-url="@{/board/list(page=${boardList.page}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}">삭제</button>
                     </div>
                 </td>
             </tr>
@@ -55,7 +55,7 @@
         </table>
 
         <div class="board-foot">
-            <a class="btn btn-primary" th:href="@{/board/write}" href="write.html">글쓰기</a>
+            <a class="btn btn-primary" th:href="@{/board/write(page=${boardList.page}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}" href="write.html">글쓰기</a>
         </div>
 
         <nav class="pagination" th:if="${boardList != null and boardList.totalPages > 0}">

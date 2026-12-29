@@ -33,7 +33,7 @@
             <a class="btn" th:href="@{/board/{id}/edit(id=${board.id}, page=${boardPageRequest.page}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}">수정</a>
             <button type="button" class="btn btn-danger" data-action="delete"
                     th:data-url="@{/board/{id}(id=${board.id})}"
-                    th:data-redirect-url="@{/board/list(type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}">삭제</button>
+                    th:data-redirect-url="@{/board/list(page=${boardPageRequest.page}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}">삭제</button>
         </div>
 
     </section>

@@ -33,7 +33,7 @@
             </div>
 
             <div class="form-actions">
-                <a class="btn" th:href="@{/board/list}" href="index.html">취소</a>
+                <a class="btn" th:href="@{/board/list(page=${boardPageRequest.page}, type=${boardPageRequest.type}, keyword=${boardPageRequest.keyword})}" href="index.html">취소</a>
                 <button type="submit" class="btn btn-primary">등록</button>
             </div>
         </form>

@@ -43,7 +43,7 @@ public class BoardController {
      * 게시글 등록 화면
      */
     @GetMapping("/board/write")
-    public String writeForm() {
+    public String writeForm(@ModelAttribute BoardPageRequest boardPageRequest) {
         return "write";
     }
 

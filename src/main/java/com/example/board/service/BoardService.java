@@ -30,9 +30,9 @@ public class BoardService {
         long totalCount = boardQueryRepository.count(keyword, searchType);
         int totalPages = (int) Math.ceil((double) totalCount / size);
 
-        // 첫 페이지가 아니면서 전체 페이지 보다 요청 페이지가 같거나 큰 경우
+        // 첫 페이지가 아니면서 전체 페이지 보다 요청 페이지가 같거나 큰 경우 마지막 페이지로 조회
         if (page > 0 && page >= totalPages) {
-            throw new BoardException(ErrorCode.PAGE_NOT_FOUND);
+            page = Math.max(totalPages - 1, 0);
         }
 
         List<BoardResponse> result = boardQueryRepository.findAll(page, size, keyword, searchType).stream()
