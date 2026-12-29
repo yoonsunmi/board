@@ -1,5 +1,6 @@
 package com.example.board.service;
 
+import com.example.board.dto.response.BoardListResponse;
 import com.example.board.dto.response.BoardPageResponse;
 import com.example.board.dto.response.BoardResponse;
 import com.example.board.entity.Board;
@@ -35,9 +36,7 @@ public class BoardService {
             page = Math.max(totalPages - 1, 0);
         }
 
-        List<BoardResponse> result = boardQueryRepository.findAll(page, size, keyword, searchType).stream()
-                .map(BoardResponse::from)
-                .toList();
+        List<BoardListResponse> result = boardQueryRepository.findAll(page, size, keyword, searchType);
 
         return BoardPageResponse.builder()
                 .content(result)

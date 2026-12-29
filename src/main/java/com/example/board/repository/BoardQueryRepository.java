@@ -1,7 +1,9 @@
 package com.example.board.repository;
 
+import com.example.board.dto.response.BoardListResponse;
 import com.example.board.entity.Board;
 import com.example.board.enums.SearchType;
+import com.querydsl.core.types.Projections;
 import com.querydsl.core.types.dsl.BooleanExpression;
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
@@ -17,9 +19,10 @@ import static com.example.board.entity.QBoard.board;
 public class BoardQueryRepository {
     private final JPAQueryFactory jpaQueryFactory;
 
-    public List<Board> findAll(int page, int size, String keyword, SearchType searchType) {
+    public List<BoardListResponse> findAll(int page, int size, String keyword, SearchType searchType) {
         return jpaQueryFactory
-                .selectFrom(board)
+                .select(Projections.constructor(BoardListResponse.class, board.id, board.title, board.writer))
+                .from(board)
                 .where(searchResult(keyword, searchType))
                 .orderBy(board.id.desc())
                 .offset((long) page * size)
