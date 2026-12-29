@@ -9,6 +9,7 @@ Spring Boot와 Thymeleaf로 만든 게시판 CRUD 프로젝트입니다.
 | --- | --- |
 | Language | Java 21 |
 | Framework | Spring Boot 4.1.1 (Web MVC, Data JPA, Validation) |
+| Query | QueryDSL (조회), Spring Data JPA (등록·수정·삭제) |
 | View | Thymeleaf, jQuery 3.7.1 |
 | Database | H2 (in-memory) |
 | Build | Gradle 9.8.1 (Wrapper) |
@@ -17,11 +18,13 @@ Spring Boot와 Thymeleaf로 만든 게시판 CRUD 프로젝트입니다.
 ## 주요 기능
 
 - **목록 조회**: 최신 글 순(id 내림차순) 정렬, 페이지당 10개, 페이지 버튼 10개 단위 페이징
+- **검색**: 제목, 내용, 작성자, 제목+내용 조건으로 검색 (대소문자 구분 없음)
+- **페이지 유지**: 상세·수정·삭제·글쓰기 취소 후 목록으로 돌아올 때 보던 페이지와 검색 조건 유지
 - **상세 조회**: 제목, 작성자, 내용, 작성일, 수정일 표시
 - **등록 / 수정**: 입력값 검증 후 실패 시 필드별 에러 메시지 표시
 - **삭제**: 목록과 상세 화면에서 확인 후 삭제
 - **작성일 / 수정일 자동 기록**: JPA Auditing(`@CreatedDate`, `@LastModifiedDate`)
-- **예외 처리**: 존재하지 않는 게시글이나 범위를 벗어난 페이지 요청 시 오류 페이지로 이동
+- **예외 처리**: 존재하지 않는 게시글이나 음수 페이지 요청 시 오류 페이지 표시, 마지막 페이지를 넘는 요청은 마지막 페이지 조회
 
 ## 실행 방법
 
@@ -38,7 +41,7 @@ gradlew.bat bootRun
 실행 후 http://localhost:8080 에 접속합니다.
 
 > H2 in-memory DB에 `ddl-auto: create` 설정을 사용하므로 애플리케이션을 재시작하면 데이터가 초기화됩니다.
-> 실행 시 `data.sql`의 샘플 게시글 15개가 등록됩니다.
+> 실행 시 `data.sql`의 샘플 게시글 115개가 등록됩니다.
 
 ### 테스트
 
@@ -62,10 +65,19 @@ gradlew.bat bootRun
 | Method | URL | 설명 |
 | --- | --- | --- |
 | GET | `/` | 게시글 목록 (`/board/list`와 같은 화면) |
-| GET | `/board/list` | 게시글 목록 (`page`, `size` 쿼리 파라미터, `page`는 0부터 시작) |
+| GET | `/board/list` | 게시글 목록 (쿼리 파라미터는 아래 표 참고) |
 | GET | `/board/write` | 게시글 등록 화면 |
 | GET | `/board/{id}` | 게시글 상세 화면 |
 | GET | `/board/{id}/edit` | 게시글 수정 화면 |
+
+목록의 쿼리 파라미터는 다음과 같습니다.
+
+| 파라미터 | 기본값 | 설명 |
+| --- | --- | --- |
+| `page` | `0` | 페이지 번호 (0부터 시작) |
+| `size` | `10` | 페이지당 게시글 수 |
+| `type` | `TITLE` | 검색 조건 (`TITLE`, `CONTENT`, `WRITER`, `TITLE_CONTENT`) |
+| `keyword` | 없음 | 검색어 (비어 있으면 전체 조회) |
 
 ### API
 
@@ -106,7 +118,7 @@ gradlew.bat bootRun
 
 | 예외 | 처리 방식 |
 | --- | --- |
-| `BoardException` | `ErrorCode`의 상태 코드와 메시지로 `error.html` 렌더링 |
+| `BoardException` | `ErrorCode`별 상태 코드와 메시지로 `error.html` 렌더링 |
 | `MethodArgumentNotValidException` | `400` 상태 코드와 필드별 에러 메시지 JSON 반환 |
 
 | ErrorCode | 상태 코드 | 메시지 |
@@ -122,21 +134,28 @@ src/main
 │   ├── BoardApplication.java
 │   ├── config
 │   │   ├── GlobalExceptionHandler.java   # 전역 예외 처리
-│   │   └── JpaConfig.java                # JPA Auditing 활성화
+│   │   └── JpaConfig.java                # JPA Auditing, QueryDSL 설정
 │   ├── controller
 │   │   └── BoardController.java
 │   ├── dto
-│   │   ├── request/BoardRequest.java
-│   │   └── response/BoardResponse.java
+│   │   ├── request
+│   │   │   ├── BoardPageRequest.java     # 페이지, 검색 조건
+│   │   │   └── BoardRequest.java         # 등록, 수정
+│   │   └── response
+│   │       ├── BoardListResponse.java    # 목록의 게시글
+│   │       ├── BoardPageResponse.java    # 목록과 페이지 정보
+│   │       └── BoardResponse.java        # 상세
 │   ├── entity
 │   │   ├── BaseTime.java                 # 작성일, 수정일 공통 필드
 │   │   └── Board.java
 │   ├── enums
-│   │   └── ErrorCode.java
+│   │   ├── ErrorCode.java
+│   │   └── SearchType.java               # 검색 조건
 │   ├── exception
 │   │   └── BoardException.java
 │   ├── repository
-│   │   └── BoardRepository.java
+│   │   ├── BoardQueryRepository.java     # 조회 (QueryDSL)
+│   │   └── BoardRepository.java          # 등록, 수정, 삭제 (JPA)
 │   └── service
 │       └── BoardService.java
 └── resources
