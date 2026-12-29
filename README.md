@@ -119,12 +119,14 @@ gradlew.bat bootRun
 | 예외 | 처리 방식 |
 | --- | --- |
 | `BoardException` | `ErrorCode`별 상태 코드와 메시지로 `error.html` 렌더링 |
-| `MethodArgumentNotValidException` | `400` 상태 코드와 필드별 에러 메시지 JSON 반환 |
+| `MethodArgumentNotValidException` | 등록·수정은 `400` 상태 코드와 필드별 에러 메시지 JSON 반환, 목록 파라미터 오류는 `error.html` 렌더링 |
+| `MethodArgumentTypeMismatchException` | `400` 상태 코드로 `error.html` 렌더링 (숫자가 아닌 게시글 id 등) |
 
 | ErrorCode | 상태 코드 | 메시지 |
 | --- | --- | --- |
 | `PAGE_NOT_FOUND` | 404 | 존재하지 않는 페이지입니다. |
 | `BOARD_NOT_FOUND` | 404 | 존재하지 않는 게시글입니다. |
+| `INVALID_REQUEST` | 400 | 잘못된 요청입니다. |
 
 ## 프로젝트 구조
 
