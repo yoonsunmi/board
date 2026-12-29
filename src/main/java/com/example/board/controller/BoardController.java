@@ -27,7 +27,7 @@ public class BoardController {
             @ModelAttribute BoardPageRequest boardPageRequest
             , Model model
     ) {
-        BoardPageResponse boardList = boardService.getList(boardPageRequest.getPage(), boardPageRequest.getSize());
+        BoardPageResponse boardList = boardService.getList(boardPageRequest.getPage(), boardPageRequest.getSize(), boardPageRequest.getKeyword(), boardPageRequest.getType());
 
         int startPage = (boardList.getPage() / PAGE_BUTTON_COUNT) * PAGE_BUTTON_COUNT;
         int endPage = Math.min(startPage + (PAGE_BUTTON_COUNT - 1), boardList.getTotalPages() - 1);
@@ -61,9 +61,8 @@ public class BoardController {
      * 게시글 상세 조회
      */
     @GetMapping("/board/{id}")
-    public String detail(@PathVariable Long id, Model model, @RequestParam(defaultValue = "0") int page) {
+    public String detail(@PathVariable Long id, @ModelAttribute BoardPageRequest boardPageRequest, Model model) {
         model.addAttribute("board", boardService.getDetail(id));
-        model.addAttribute("page", page);
 
         return "detail";
     }
@@ -72,9 +71,8 @@ public class BoardController {
      * 게시글 수정 화면
      */
     @GetMapping("/board/{id}/edit")
-    public String editForm(@PathVariable Long id, Model model, @RequestParam(defaultValue = "0") int page) {
+    public String editForm(@PathVariable Long id, @ModelAttribute BoardPageRequest boardPageRequest, Model model) {
         model.addAttribute("board", boardService.getDetail(id));
-        model.addAttribute("page", page);
 
         return "edit";
     }

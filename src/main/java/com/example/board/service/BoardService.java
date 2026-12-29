@@ -4,6 +4,7 @@ import com.example.board.dto.response.BoardPageResponse;
 import com.example.board.dto.response.BoardResponse;
 import com.example.board.entity.Board;
 import com.example.board.enums.ErrorCode;
+import com.example.board.enums.SearchType;
 import com.example.board.exception.BoardException;
 import com.example.board.repository.BoardQueryRepository;
 import com.example.board.repository.BoardRepository;
@@ -21,12 +22,12 @@ public class BoardService {
     private final BoardRepository boardRepository;
     private final BoardQueryRepository boardQueryRepository;
 
-    public BoardPageResponse getList(int page, int size) {
+    public BoardPageResponse getList(int page, int size, String keyword, SearchType searchType) {
         if (page < 0 || size < 1) {
             throw new BoardException(ErrorCode.PAGE_NOT_FOUND);
         }
 
-        long totalCount = boardQueryRepository.count();
+        long totalCount = boardQueryRepository.count(keyword, searchType);
         int totalPages = (int) Math.ceil((double) totalCount / size);
 
         // 첫 페이지가 아니면서 전체 페이지 보다 요청 페이지가 같거나 큰 경우
@@ -34,7 +35,7 @@ public class BoardService {
             throw new BoardException(ErrorCode.PAGE_NOT_FOUND);
         }
 
-        List<BoardResponse> result = boardQueryRepository.findAll(page, size).stream()
+        List<BoardResponse> result = boardQueryRepository.findAll(page, size, keyword, searchType).stream()
                 .map(BoardResponse::from)
                 .toList();
 
